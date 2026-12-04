@@ -15,9 +15,9 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/lineage_pdx237.mk
+    $(LOCAL_DIR)/octavi_pdx237.mk
 
 COMMON_LUNCH_CHOICES := \
-    lineage_pdx237-user \
-    lineage_pdx237-userdebug \
-    lineage_pdx237-eng
+    octavi_pdx237-user \
+    octavi_pdx237-userdebug \
+    octavi_pdx237-eng
