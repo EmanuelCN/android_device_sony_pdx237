@@ -28,7 +28,10 @@ blob_fixups: blob_fixups_user_type = {
         .add_needed('liblog.so')
         .add_needed('libcutils.so'),
     'vendor/lib64/libcammw.so': blob_fixup()
-        .replace_needed('android.hardware.light-V1-ndk_platform.so', 'android.hardware.light-V1-ndk.so'),
+        .replace_needed('android.hardware.light-V1-ndk_platform.so', 'android.hardware.light-V1-ndk.so')
+        .patch_file('../sm8550-common/blob-patches/libcammw_snaphandle.py'),
+    'vendor/lib64/libcammw_util.so': blob_fixup()
+        .patch_file('../sm8550-common/blob-patches/libcammw_snaphandle.py'),
     'vendor/lib64/camx.provider-impl.so': blob_fixup()
         .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so'),
 
