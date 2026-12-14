@@ -29,9 +29,13 @@ blob_fixups: blob_fixups_user_type = {
         .add_needed('libcutils.so'),
     'vendor/lib64/libcammw.so': blob_fixup()
         .replace_needed('android.hardware.light-V1-ndk_platform.so', 'android.hardware.light-V1-ndk.so')
-        .patch_file('../sm8550-common/blob-patches/libcammw_snaphandle.py'),
+        .patch_file('../sm8550-common/blob-patches/libcammw_snaphandle.py')
+        .patch_file('blob-patches/camera_buffer_locks.py'),
     'vendor/lib64/libcammw_util.so': blob_fixup()
-        .patch_file('../sm8550-common/blob-patches/libcammw_snaphandle.py'),
+        .patch_file('../sm8550-common/blob-patches/libcammw_snaphandle.py')
+        .patch_file('blob-patches/camera_buffer_locks.py'),
+    'vendor/lib64/libexcal_core.so': blob_fixup()
+        .patch_file('blob-patches/camera_buffer_locks.py'),
     'vendor/lib64/camx.provider-impl.so': blob_fixup()
         .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so'),
 
